@@ -1,0 +1,19 @@
+type: charm
+platforms:
+  ubuntu@24.04:amd64:
+
+parts:
+  charm-poetry:
+    plugin: poetry
+    source: .
+    poetry-export-extra-args: ['--only', 'main']
+    override-build: |
+      set -eux
+      craftctl default
+      mkdir -p "$CRAFT_PART_INSTALL"
+      # core charm files
+      cp metadata.yaml actions.yaml "$CRAFT_PART_INSTALL"/
+      # python sources
+      cp -r src "$CRAFT_PART_INSTALL"/
+      # observer script (present in your tree)
+      if [ -d scripts ]; then cp -r scripts "$CRAFT_PART_INSTALL"/; fi

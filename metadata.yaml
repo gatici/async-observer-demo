@@ -1,0 +1,8 @@
+name: async-observer-demo
+summary: Demo charm for async backup/restore with an observer
+description: Minimal charm exposing backup, restore, backup_list, restore_list as async actions.
+maintainers:
+  - gulsum.atici@canonical.com
+peers:
+  cluster:
+    interface: peer

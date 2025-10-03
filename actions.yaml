@@ -1,0 +1,7 @@
+backup:
+  params: {label: {type: string, default: manual}}
+restore:
+  params: {snapshot-id: {type: string}}
+list-backups:
+  description: List known backups
+
